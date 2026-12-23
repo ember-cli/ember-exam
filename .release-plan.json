@@ -1,18 +1,18 @@
 {
   "solution": {
     "ember-exam": {
-      "impact": "minor",
-      "oldVersion": "10.2.1",
-      "newVersion": "10.3.0",
+      "impact": "patch",
+      "oldVersion": "10.3.0",
+      "newVersion": "10.3.1",
       "tagName": "latest",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-11-06)\n\n* ember-exam 10.3.0 (minor)\n\n#### :rocket: Enhancement\n* `ember-exam`\n  * [#1570](https://github.com/ember-cli/ember-exam/pull/1570) Split partitions by recorded test file timings ([@tniezurawski](https://github.com/tniezurawski))\n\n#### Committers: 1\n- Tomek Nieżurawski ([@tniezurawski](https://github.com/tniezurawski))\n"
+  "description": "## Release (2026-12-23)\n\n* ember-exam 10.3.1 (patch)\n\n#### :bug: Bug Fix\n* `ember-exam`\n  * [#1589](https://github.com/ember-cli/ember-exam/pull/1589) Report test modules that fail to load from availableModules ([@RamiNoodle733](https://github.com/RamiNoodle733))\n\n#### Committers: 1\n- Rami Abdelrazzaq ([@RamiNoodle733](https://github.com/RamiNoodle733))\n"
 }
