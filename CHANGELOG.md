@@ -2,6 +2,17 @@
 
 ## Release (2026-12-23)
 
+* ember-exam 10.3.2 (patch)
+
+#### :house: Internal
+* `ember-exam`
+  * [#1590](https://github.com/ember-cli/ember-exam/pull/1590) Build for the test environment in exam:iterate ([@RamiNoodle733](https://github.com/RamiNoodle733))
+
+#### Committers: 1
+- Rami Abdelrazzaq ([@RamiNoodle733](https://github.com/RamiNoodle733))
+
+## Release (2026-12-23)
+
 * ember-exam 10.3.1 (patch)
 
 #### :bug: Bug Fix
