@@ -29,6 +29,14 @@ module('Unit | test-loader', function (hooks) {
       begin: () => {},
       moduleDone: () => {},
       testDone: () => {},
+      modules: [],
+      tests: [],
+      module(name) {
+        this.modules.push(name);
+      },
+      test(name, callback) {
+        this.tests.push({ name, callback });
+      },
     };
   });
 
@@ -264,5 +272,51 @@ module('Unit | test-loader', function (hooks) {
     assert.deepEqual(emitted, [
       ['test-1-test', 'test-2-test', 'test-3-test', 'test-4-test'],
     ]);
+  });
+
+  test('reports an available module that fails to load and loads the rest', async function (assert) {
+    const error = new Error('broken module');
+    const loaded = [];
+    const testLoader = new EmberExamTestLoader(
+      this.testem,
+      new Map(),
+      this.qunit,
+    );
+
+    await testLoader.loadModules({
+      availableModules: {
+        'broken-test': () => Promise.reject(error),
+        'passing-test': async () => loaded.push('passing-test'),
+      },
+    });
+
+    assert.deepEqual(this.qunit.modules, ['TestLoader Failures']);
+    assert.deepEqual(
+      this.qunit.tests.map(({ name }) => name),
+      ['broken-test: could not be loaded'],
+    );
+    assert.throws(this.qunit.tests[0].callback, /broken module/);
+    assert.deepEqual(loaded, ['passing-test']);
+  });
+
+  test('reports an available module that fails to load when load balancing', async function (assert) {
+    const error = new Error('broken module');
+    const testLoader = new EmberExamTestLoader(
+      this.testem,
+      new Map().set('loadBalance', true),
+      this.qunit,
+    );
+
+    await testLoader.loadModules({
+      availableModules: { 'broken-test': () => Promise.reject(error) },
+    });
+    await testLoader.loadIndividualModule('broken-test');
+
+    assert.deepEqual(this.qunit.modules, ['TestLoader Failures']);
+    assert.deepEqual(
+      this.qunit.tests.map(({ name }) => name),
+      ['broken-test: could not be loaded'],
+    );
+    assert.throws(this.qunit.tests[0].callback, /broken module/);
   });
 });
