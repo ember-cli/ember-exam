@@ -28,6 +28,10 @@ describe('Acceptance | Exam Iterate Command', function () {
         stdout.includes('Built project successfully.'),
         'Built successfully according to Ember-CLI',
       );
+      assert.ok(
+        stdout.includes('Environment: test'),
+        'Built the app for the test environment',
+      );
 
       assert.ok(
         stdout.includes('Running iteration #1.'),
