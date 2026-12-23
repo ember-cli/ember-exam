@@ -146,17 +146,39 @@ export default class EmberExamTestLoader extends TestLoader {
   async loadAvailableModules() {
     if (this._availableModules) {
       await Promise.all(
-        this._testModules.map(async (moduleName) => {
-          let loader = this._availableModules[moduleName];
-
-          /**
-           * If it's not a function, it's already loaded
-           */
-          if (typeof loader === 'function') {
-            await loader();
-          }
-        }),
+        this._testModules.map((moduleName) =>
+          this.loadAvailableModule(moduleName),
+        ),
       );
+    }
+  }
+
+  /**
+   * Loads a single module from availableModules. A module that fails to load is
+   * reported as a test failure.
+   *
+   * This does not use moduleLoadFailure() from ember-qunit, which also throws
+   * from a QUnit.done callback. With Vite that keeps testem from getting the
+   * end of the run, so the run would never finish.
+   *
+   * @method loadAvailableModule
+   * @param {string} moduleName
+   */
+  async loadAvailableModule(moduleName) {
+    let loader = this._availableModules[moduleName];
+
+    /**
+     * If it's not a function, it's already loaded
+     */
+    if (typeof loader === 'function') {
+      try {
+        await loader();
+      } catch (error) {
+        this._qunit.module('TestLoader Failures');
+        this._qunit.test(`${moduleName}: could not be loaded`, () => {
+          throw error;
+        });
+      }
     }
   }
 
@@ -174,15 +196,7 @@ export default class EmberExamTestLoader extends TestLoader {
     }
 
     if (this._availableModules) {
-      let loader = this._availableModules[moduleName];
-
-      /**
-       * If it's not a function, it's already loaded
-       */
-      if (typeof loader === 'function') {
-        await loader();
-      }
-
+      await this.loadAvailableModule(moduleName);
       return;
     }
 
