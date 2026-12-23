@@ -2,17 +2,17 @@
   "solution": {
     "ember-exam": {
       "impact": "patch",
-      "oldVersion": "10.3.0",
-      "newVersion": "10.3.1",
+      "oldVersion": "10.3.1",
+      "newVersion": "10.3.2",
       "tagName": "latest",
       "constraints": [
         {
           "impact": "patch",
-          "reason": "Appears in changelog section :bug: Bug Fix"
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-23)\n\n* ember-exam 10.3.1 (patch)\n\n#### :bug: Bug Fix\n* `ember-exam`\n  * [#1589](https://github.com/ember-cli/ember-exam/pull/1589) Report test modules that fail to load from availableModules ([@RamiNoodle733](https://github.com/RamiNoodle733))\n\n#### Committers: 1\n- Rami Abdelrazzaq ([@RamiNoodle733](https://github.com/RamiNoodle733))\n"
+  "description": "## Release (2026-12-23)\n\n* ember-exam 10.3.2 (patch)\n\n#### :house: Internal\n* `ember-exam`\n  * [#1590](https://github.com/ember-cli/ember-exam/pull/1590) Build for the test environment in exam:iterate ([@RamiNoodle733](https://github.com/RamiNoodle733))\n\n#### Committers: 1\n- Rami Abdelrazzaq ([@RamiNoodle733](https://github.com/RamiNoodle733))\n"
 }
