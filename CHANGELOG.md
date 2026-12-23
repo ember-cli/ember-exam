@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-23)
+
+* ember-exam 10.3.1 (patch)
+
+#### :bug: Bug Fix
+* `ember-exam`
+  * [#1589](https://github.com/ember-cli/ember-exam/pull/1589) Report test modules that fail to load from availableModules ([@RamiNoodle733](https://github.com/RamiNoodle733))
+
+#### Committers: 1
+- Rami Abdelrazzaq ([@RamiNoodle733](https://github.com/RamiNoodle733))
+
 ## Release (2026-11-06)
 
 * ember-exam 10.3.0 (minor)
